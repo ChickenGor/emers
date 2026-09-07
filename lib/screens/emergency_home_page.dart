@@ -25,6 +25,7 @@ import 'sos_view.dart';
 import 'nearby_hospitals_page.dart';
 import 'notifications_page.dart';
 import '../services/notification_service.dart';
+import '../services/app_update_service.dart';
 
 class EmergencyHomePage extends StatefulWidget {
   final List<CameraDescription> cameras;
@@ -85,6 +86,9 @@ class _EmergencyHomePageState extends State<EmergencyHomePage> {
     _checkAndGetLocation();
     _startLocationRefreshTimer();
     _loadTestMode();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      AppUpdateService.checkForUpdates(context, silent: true);
+    });
   }
 
   @override

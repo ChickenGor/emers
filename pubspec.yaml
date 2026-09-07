@@ -76,6 +76,8 @@ dependencies:
   firebase_ai: any
   firebase_app_check: ^0.3.0+13
   flutter_local_notifications: ^22.3.0
+  package_info_plus: ^10.2.1
+  ota_update: ^5.0.0
 
 dev_dependencies:
   flutter_test:

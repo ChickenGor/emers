@@ -15,6 +15,7 @@ import 'edit_profile_page.dart';
 import 'feedback_page.dart';
 import '../services/firestore_service.dart';
 import '../services/admin_mode_service.dart';
+import '../services/app_update_service.dart';
 import '../utils/shared_prefs_util.dart';
 import '../widgets/circular_crop_page.dart';
 
@@ -736,6 +737,13 @@ class _ProfilePageState extends State<ProfilePage> {
             activeThumbColor: Colors.orange,
           ),
           isDark: isDark,
+        ),
+        _buildSettingTile(
+          Icons.system_update_rounded,
+          "Check for Updates",
+          subtitle: "Check for new releases on GitHub",
+          isDark: isDark,
+          onTap: () => AppUpdateService.checkForUpdates(context, silent: false),
         ),
         if (isUserAdmin)
           _buildSettingTile(
