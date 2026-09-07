@@ -1,0 +1,74 @@
+{
+  "model_name": "TF-IDF + Logistic Regression",
+  "split_name": "validation",
+  "accuracy": 0.9492063492063492,
+  "macro_precision": 0.9499154754821241,
+  "macro_recall": 0.949206349206349,
+  "macro_f1": 0.9493771450613983,
+  "weighted_f1": 0.9493771450613983,
+  "per_class_recall": {
+    "RED": 0.9523809523809523,
+    "YELLOW": 0.9523809523809523,
+    "GREEN": 0.9428571428571428
+  },
+  "per_class_precision": {
+    "RED": 0.9803921568627451,
+    "YELLOW": 0.9174311926605505,
+    "GREEN": 0.9519230769230769
+  },
+  "per_class_f1": {
+    "RED": 0.966183574879227,
+    "YELLOW": 0.9345794392523364,
+    "GREEN": 0.9473684210526315
+  },
+  "classification_report": {
+    "RED": {
+      "precision": 0.9803921568627451,
+      "recall": 0.9523809523809523,
+      "f1-score": 0.966183574879227,
+      "support": 105.0
+    },
+    "YELLOW": {
+      "precision": 0.9174311926605505,
+      "recall": 0.9523809523809523,
+      "f1-score": 0.9345794392523364,
+      "support": 105.0
+    },
+    "GREEN": {
+      "precision": 0.9519230769230769,
+      "recall": 0.9428571428571428,
+      "f1-score": 0.9473684210526315,
+      "support": 105.0
+    },
+    "accuracy": 0.9492063492063492,
+    "macro avg": {
+      "precision": 0.9499154754821241,
+      "recall": 0.949206349206349,
+      "f1-score": 0.9493771450613983,
+      "support": 315.0
+    },
+    "weighted avg": {
+      "precision": 0.9499154754821243,
+      "recall": 0.9492063492063492,
+      "f1-score": 0.9493771450613983,
+      "support": 315.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      100,
+      4,
+      1
+    ],
+    [
+      1,
+      100,
+      4
+    ],
+    [
+      1,
+      5,
+      99
+    ]
+  ]
+}

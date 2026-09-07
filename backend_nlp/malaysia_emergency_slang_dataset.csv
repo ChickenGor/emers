@@ -1,0 +1,360 @@
+﻿text,triage_level,category,normalized_intent
+skrg member aku xleh nafas tgh lepak mamak,RED,respiratory_arrest,severe difficulty breathing or asphyxiation
+member aku rebah tetiba kat mamak,RED,unconscious,sudden collapse unconscious
+kawan aku pengsan tetiba tak sedar diri langsung,RED,unconscious,loss of consciousness unresponsive
+bapak aku dada rasa ketat gila sakit sampai ke tangan kiri,RED,cardiac_arrest,acute chest pain radiating to arm suspected myocardial infarction
+uncle suddenly chest pain holding his chest and collapse,RED,cardiac_arrest,chest pain and sudden collapse
+tolong kitorang eksiden darah kuar laju giler kat peha,RED,severe_hemorrhage,severe arterial bleeding from thigh
+darah memancut keluar dari leher tak henti,RED,severe_hemorrhage,spurting arterial neck bleeding
+adik aku tercekik biji rambutan muka dah biru,RED,choking,choking on object with cyanosis
+baby tersedak susu xleh nafas senyap je,RED,choking,infant choking airway obstruction
+kena sengat lebah tetiba leher bengkak xleh telan nafas bunyi,RED,anaphylaxis,anaphylactic reaction with airway compromise
+makan udang tetiba muka bengkak semput teruk,RED,anaphylaxis,allergic anaphylaxis with breathing difficulty
+jatuh motor kepala hentak divider darah kuar dari telinga,RED,head_trauma,severe traumatic brain injury bleeding from ear
+my friend fell from 2nd floor unconscious and not moving,RED,unconscious,high fall unconscious multiple trauma
+kena renjatan elektrik badan kejang x sedar diri,RED,electrocution,electric shock seizure unconscious
+minum racun serangga mulut berbuih,RED,poisoning,insecticide poisoning foaming at mouth
+tertelan clorox perut sakit gila pengsan,RED,poisoning,corrosive ingestion poisoning unconscious
+kawan kena tikam perut darah banyak sangat,RED,severe_hemorrhage,penetrating stab wound severe hemorrhage
+nadi x rasa langsung nafas xde,RED,cardiac_arrest,pulseless and apnoeic cardiac arrest
+tengah joging tetiba tumbang xde respon bila panggil,RED,cardiac_arrest,unresponsive sudden collapse
+mak aku rebah bibir pucat denyutan jantung lemah giler,RED,cardiac_arrest,collapse weak pulse cyanotic lips
+kena patuk ular bisa kaki bengkak hitam nafas sesak,RED,snakebite,venomous snake bite with systemic symptoms
+parang kena tangan urat putus darah fanchut,RED,severe_hemorrhage,deep laceration transected artery
+lemas kat kolam baru tarik naik x bernafas,RED,drowning,near drowning not breathing
+kena hempap batu besar dada remuk xleh nafas,RED,crush_injury,crush injury respiratory failure
+budak tertelan bateri button tersekat kat kerongkong,RED,choking,button battery ingestion airway obstruction
+nenek strok separuh muka jatuh xleh cakap,RED,stroke,acute ischemic stroke facial droop
+suddenly half body paralyzed and slurred speech,RED,stroke,acute stroke symptoms
+sesak nafas teruk gila inhaler tak jalan dada berbunyi,RED,respiratory_arrest,severe refractory asthma attack
+geng aku kena tembak darah melimpah,RED,severe_hemorrhage,gunshot wound major hemorrhage
+motor langgar lori kaki hancur x sedar diri,RED,severe_trauma,crushed limb severe polytrauma unconscious
+terbakar satu badan kulit melepuh hitam hangus,RED,severe_burn,extensive third-degree burns
+baby x bernafas badan dah sejuk biru,RED,cardiac_arrest,neonatal apnea cardiac arrest
+tersedak tulang ikan xleh nafas langsung rasa tercekik,RED,choking,airway obstruction foreign body
+ibu mengandung tumpah darah banyak giler pitam,RED,severe_hemorrhage,severe obstetric hemorrhage shock
+pengsan dalam bilik air berkunci x sedar dah 10 minit,RED,unconscious,prolonged unconsciousness
+kena sengat tebuan tanah pitam x nafas,RED,anaphylaxis,wasp sting shock unconscious
+darah keluar membuak buak dari pergelangan tangan,RED,severe_hemorrhage,severe wrist laceration arterial
+rempit eksiden kepala pecah darah banyak,RED,head_trauma,severe open head injury
+gila wei adik aku terminum cecair vape sesak nafas x respon,RED,poisoning,nicotine liquid poisoning unresponsive
+mata kena asid bateri berasap x nampak,RED,chemical_injury,battery acid ocular chemical burn
+tangan putus kena mesin tebu darah laju,RED,severe_hemorrhage,traumatic amputation arterial bleeding
+kena hempap kereta dada sakit xleh hembus nafas,RED,crush_injury,crush trauma tension pneumothorax
+heart attack symptoms severe chest crushing pain sweating,RED,cardiac_arrest,acute coronary syndrome myocardial infarction
+someone collapsed at LRT station no pulse,RED,cardiac_arrest,public cardiac arrest no pulse
+severe anaphylactic shock throat closing cannot talk,RED,anaphylaxis,severe anaphylaxis airway edema
+massive bleeding from chainsaw accident leg,RED,severe_hemorrhage,severe limb trauma massive hemorrhage
+choking on fish ball face turning purple,RED,choking,foreign body complete airway obstruction
+unconscious after football collision head impact,RED,head_trauma,concussive head trauma unconscious
+high speed car crash passenger trapped unresponsive,RED,severe_trauma,severe vehicular trauma trapped unconscious
+carbon monoxide inhalation in car unresponsive,RED,poisoning,carbon monoxide poisoning unconscious
+tolong kawan x sedar diri tetiba rebah,RED,unconscious,unconscious sudden collapse
+sesak nafas bunyi whistling dada sempit sangat,RED,respiratory_arrest,severe bronchospasm respiratory distress
+darah memancut tak berhenti dari peha lepas jatuh,RED,severe_hemorrhage,arterial bleeding femoral
+anak terminum racun tikus bapak tolong cepat,RED,poisoning,rodenticide ingestion acute poisoning
+leher kena kelar darah banyak tolong panggil ambulans,RED,severe_hemorrhage,cervical laceration life threatening
+sakit dada mencucuk tembus ke belakang xleh bernafas,RED,cardiac_arrest,severe ischemic chest pain
+baby biru x nafas lepas menyusu,RED,choking,infant cyanosis respiratory arrest
+badan hangus terbakar dalam bilik meletup,RED,severe_burn,explosion major thermal burn
+kena patuk tedung selar bisa mata kabur x nafas,RED,snakebite,king cobra envenomation neurotoxicity
+eksiden motor bas x sedar darah kat kepala,RED,head_trauma,severe polytrauma unconscious
+tulang paha terkeluar berdarah membuak,RED,severe_hemorrhage,open femoral fracture massive hemorrhage
+terjun sungai kepala kena batu x bergerak langsung,RED,spinal_trauma,cervical spine trauma tetraplegia unconscious
+makan kek kacang bibir bengkak xleh nafas,RED,anaphylaxis,peanut anaphylaxis airway compromise
+tercekik bakso xleh hembus suara x keluar,RED,choking,complete foreign body airway obstruction
+parang tetak leher berdarah laju sangat,RED,severe_hemorrhage,neck chop wound severe hemorrhage
+kena petir kat padang bola pengsan xde nadi,RED,electrocution,lightning strike cardiac arrest
+terbakar separuh badan baju melekat kat kulit,RED,severe_burn,severe thermal burns adherent clothing
+minum asid pencuci mangkuk tandas muntah darah,RED,poisoning,caustic ingestion hematemesis
+tangan putus kena gergaji mesin kilang,RED,severe_hemorrhage,industrial amputation massive bleeding
+dada kena tusuk besi perancah darah merah pekat,RED,severe_hemorrhage,penetrating thoracic impalement
+pengsan dalam kolam renang x sedar,RED,drowning,submersion cardiac arrest
+orang tua jatuh tangga kepala darah x henti x sedar,RED,head_trauma,elderly fall head injury unconscious
+strok mengejut mulut herot tangan xleh angkat,RED,stroke,acute stroke hemiplegia
+sesak nafas dah biru muka inhaler habis,RED,respiratory_arrest,status asthmaticus cyanosis
+kena gigit anjing rabid gila kat muka luka dalam,RED,animal_bite,severe facial dog bite rabies risk
+how to preserve an amputated finger,RED,amputation,proper handling of amputated part emergency
+kawan kena panah petir x bernafas tolong,RED,electrocution,lightning strike cardiopulmonary arrest
+baby tertelan panadol sebotol muntah muntah x sedar,RED,poisoning,pediatric paracetamol overdose unconscious
+perut terburai kena langgar lori tolong,RED,severe_trauma,abdominal evisceration catastrophic trauma
+sakit dada melampau berpeluh dingin rasa nak mati,RED,cardiac_arrest,acute coronary syndrome impending arrest
+tengkorak retak darah keluar ikut hidung mulut telinga,RED,head_trauma,basilar skull fracture massive bleeding
+orang lemas dalam sungai baru jumpa tak bernafas,RED,drowning,submersion cardiac arrest
+leher kena jerut wayar x bernafas biru,RED,asphyxiation,ligature strangulation asphyxia
+tercekik tulang ayam xleh nafas tangan kat leher,RED,choking,complete choking universal distress sign
+darah memancut keluar dari paha x berhenti langsung,RED,severe_hemorrhage,femoral artery laceration massive bleed
+tangan melecur kena air panas berasap tadi,YELLOW,burn,scald burn hot water
+terkena minyak panas melepuh kulit merah pedih,YELLOW,burn,hot oil burn blistering
+kaki patah nampak tulang terkeluar sikit,YELLOW,fracture,open fracture visible bone
+jatuh tangga lutut bengkak besar xleh pijak,YELLOW,fracture,acute knee injury suspected fracture
+tangan terseliuh teruk masa main badminton xleh gerak,YELLOW,dislocation,severe sprain or dislocation
+kena kaca tebal luka dalam darah menitik,YELLOW,laceration,deep laceration from broken glass
+pisau hiris jari dalam isi nampak putih darah keluar,YELLOW,laceration,deep cut with tissue involvement
+kena gigit anjing liar luka koyak kat betis,YELLOW,animal_bite,stray dog bite laceration
+kaki kena paku karat dalam sangat berdenyut,YELLOW,puncture_wound,deep puncture wound rusty nail
+asma semput batuk batuk nak guna inhaler,YELLOW,asthma,moderate asthma attack needing inhaler
+wheezing badly need advice on asthma inhaler dose,YELLOW,asthma,moderate wheezing asthma
+kena sengat tebuan bengkak merah kat lengan,YELLOW,insect_sting,localized wasp sting swelling
+kulit melepuh sentuh ekzos motor panas,YELLOW,burn,motorcycle exhaust contact burn
+patah jari terhimpit pintu kereta bengkak biru,YELLOW,fracture,finger fracture crush in car door
+terseliuh buku lali jatuh longkang sakit gila,YELLOW,sprain,severe ankle sprain post-fall
+terjatuh basikal siku berdarah dalam koyak,YELLOW,laceration,elbow laceration with bleeding
+bahu tercabut rasa bergesel xleh angkat tangan,YELLOW,dislocation,shoulder dislocation
+kena gigit monyet kat bukit berdarah,YELLOW,animal_bite,monkey bite laceration
+termakan makanan basi muntah muntah cirit birit 5 kali,YELLOW,food_poisoning,acute gastroenteritis food poisoning
+demam panas 39.5 menggigil badan sakit,YELLOW,high_fever,high fever with chills
+child having febrile fit 39C fever body shaking,YELLOW,febrile_seizure,high fever seizure
+kuku kaki tercabut tersepak batu darah banyak,YELLOW,trauma,avulsed toenail with bleeding
+terkena mercun jari terbakar berdarah,YELLOW,blast_burn,firecracker blast injury burn
+kena simbah air bateri kat tangan kulit merah pedih,YELLOW,chemical_burn,chemical burn battery acid
+sengatan obor obor masa mandi laut sakit menyengat,YELLOW,marine_sting,jellyfish sting severe pain
+dahi terhantuk meja berdarah luka 3cm,YELLOW,laceration,forehead laceration requiring sutures
+kaki bengkak teruk lepas jatuh motor boleh jalan sikit,YELLOW,fracture,suspected lower limb fracture post-accident
+pinggang sakit sangat lepas angkat barang berat xleh lurus,YELLOW,muscle_spasm,acute lumbago back injury
+kena duri sawit bengkak bernanah kat tapak tangan,YELLOW,puncture_wound,palm puncture wound infected
+bibir koyak kena bola hoki berdarah,YELLOW,facial_trauma,lip laceration sports trauma
+mata masuk serbuk besi sakit xleh celik,YELLOW,foreign_body_eye,ocular foreign body iron particle
+terbakar tangan masa masak sup melepuh air,YELLOW,burn,second degree burn cooking
+telinga berdarah kena tumbuk masa gaduh,YELLOW,trauma,ear trauma laceration post-assault
+kencing berdarah sakit sangat bahagian ari ari,YELLOW,infection,hematuria acute pain
+hidung patah kena smash bola tampar darah kuar,YELLOW,fracture,nasal bone fracture epistaxis
+suspected arm fracture after fall from skateboard,YELLOW,fracture,upper limb fracture skateboard fall
+deep knife cut while slicing meat bleeding moderately,YELLOW,laceration,culinary laceration moderate bleeding
+second degree burn on forearm from iron blistered,YELLOW,burn,contact burn forearm blistering
+bee sting multiple spots on arm swelling up,YELLOW,insect_sting,multiple bee stings localized edema
+dislocated finger after basketball game bent sideways,YELLOW,dislocation,interphalangeal joint dislocation
+severe abdominal pain lower right side suspected appendix,YELLOW,acute_abdomen,severe right iliac fossa pain
+head laceration from falling shelf bleeding controlled,YELLOW,laceration,scalp laceration controlled bleeding
+rusty nail puncture in foot need tetanus guidance,YELLOW,puncture_wound,foot puncture wound tetanus risk
+child swallowed small coin coughing but breathing,YELLOW,foreign_body,foreign body ingestion non-occlusive
+scalded leg with hot coffee redness and blisters,YELLOW,burn,hot beverage scald second degree
+cat bite deep puncture marks swelling up,YELLOW,animal_bite,feline puncture bite infection risk
+car side mirror hit arm bruised and swollen cannot move,YELLOW,trauma,blunt arm trauma suspected fracture
+bleeding nose won't stop after 15 minutes tilting head,YELLOW,epistaxis,persistent epistaxis nosebleed
+tangan melecur teruk kena sup panas melepuh besar,YELLOW,burn,extensive second degree scald burn
+patah lengan masa main ragbi bengkok,YELLOW,fracture,deformed forearm fracture rugby
+kaki terhantuk bucu almari jari bengkok lebam teruk,YELLOW,fracture,fractured toe deformity
+kena air panas mendidih satu kaki merah melepuh,YELLOW,burn,scald burn lower extremity
+tulang selangka rasa patah lepas kena tackle,YELLOW,fracture,clavicle fracture sports injury
+kaca tingkap pecah hiris paha luka dalam berdarah,YELLOW,laceration,glass laceration deep thigh
+kena sengat tebuan 5 ekor bengkak tangan panas,YELLOW,insect_sting,multiple wasp stings localized pain
+anak jatuh basikal dagu koyak nampak isi,YELLOW,laceration,chin laceration pediatric fall
+lutut terkehel masa lompat tali sakit xleh lurus,YELLOW,dislocation,patellar dislocation sports
+kaki kena paku karat berkarat sedalam 2 inci,YELLOW,puncture_wound,deep rusty nail puncture wound
+asma semput batuk batuk dada ketat,YELLOW,asthma,moderate asthma attack
+kena gigit kucing jalanan luka dalam bengkak merah,YELLOW,animal_bite,cat bite puncture cellulitis
+bahu terseliuh teruk xleh pusing tangan,YELLOW,dislocation,severe shoulder sprain
+minyak panas percik kena muka melepuh pedih,YELLOW,burn,facial thermal burn oil
+kuku tangan tercabut tersepit tingkap darah,YELLOW,trauma,crush injury finger avulsion
+terkena pisau pemotong daging luka 5cm berdarah,YELLOW,laceration,butcher knife laceration
+jatuh tangga buku lali bengkak biru xleh pijak,YELLOW,sprain,severe ankle sprain post-fall
+terbakar lengan kena ekzos lori panas,YELLOW,burn,contact exhaust burn
+sengatan ubur ubur kat kaki berjalur merah bisa,YELLOW,marine_sting,jellyfish tentacle sting
+dahi bocor kena baling batu berdarah berdenyut,YELLOW,laceration,forehead scalp wound stone
+demam panas 40 darjah badan panas mcm api,YELLOW,high_fever,hyperpyrexia 40 degrees
+tertelan jarum peniti rasa cucuk kat kerongkong,YELLOW,foreign_body,foreign body ingestion sharp needle
+kaki terseliuh bengkak mcm bola tenis,YELLOW,sprain,massive ankle sprain edema
+kena duri ikan keli bisa berdenyut sampai ke ketiak,YELLOW,marine_sting,catfish spine venomous sting
+jari tersepit pintu lif bengkak ungu patah agaknya,YELLOW,fracture,crushed finger elevator door
+tangan kena asid pencuci mozek merah mengelupas,YELLOW,chemical_burn,acid floor cleaner burn
+hidung berdarah menitik x henti lepas kena bola,YELLOW,epistaxis,nasal trauma bleeding
+luka kena dawai kawat duri berkarat kat kebun,YELLOW,laceration,barbed wire laceration tetanus
+bibir bengkak besar kena sengat lebah seekor,YELLOW,insect_sting,localized lip bee sting
+pinggang terseliuh xleh bangun dari katil,YELLOW,muscle_spasm,severe acute back spasm
+cara buat cpr kalau orang dewasa pengsan,GREEN,first_aid_inquiry,how to perform adult cpr
+how to do cpr compression rate per minute,GREEN,first_aid_inquiry,cpr compression guidelines
+luka sikit kat jari kena kertas berdarah sikit je,GREEN,minor_cut,paper cut minor bleeding
+jari calar kena cakar kucing calar halus,GREEN,minor_scratch,minor cat scratch superficial
+kaki melecet pakai kasut baru letak plaster apa,GREEN,blister,foot blister from footwear
+lebam sikit kat peha terhantuk bucu katil,GREEN,bruise,minor thigh contusion from bed
+sakit kepala sikit pening boleh makan panadol tak,GREEN,mild_symptom,mild headache analgesic advice
+anak demam 37.5 boleh mandi tak,GREEN,mild_fever,low grade fever sponge bath inquiry
+terseliuh sikit masa jalan kaki tak bengkak,GREEN,mild_sprain,minor sprain no swelling
+kena gigit nyamuk gatal nak sapu ubat apa,GREEN,insect_bite,mosquito bite antipruritic advice
+luka calar bergesel jalan tar berpasir nak cuci macam mana,GREEN,abrasion,road rash abrasion cleaning
+mata merah lepas bangun tidur rasa gatal,GREEN,conjunctivitis,mild eye redness pruritus
+bibir kering pecah berdarah sikit letak vaseline boleh,GREEN,dry_skin,dry chapped lips
+hidung berdarah sikit sebab korek hidung,GREEN,epistaxis,minor self-limiting nosebleed
+jari terhiris bawang sikit dah letak handyplast,GREEN,minor_cut,minor kitchen cut managed
+gusi berdarah masa gosok gigi sakit sikit,GREEN,dental,minor gingival bleeding brushing
+kulit sunburn merah lepas balik dari pantai,GREEN,sunburn,first degree sunburn erythema
+berapa nombor kecemasan kalau kat malaysia,GREEN,first_aid_inquiry,malaysia emergency phone number 999
+kat mana nak cari aed terdekat,GREEN,first_aid_inquiry,nearest aed station inquiry
+apa beza burn degree 1 dengan degree 2,GREEN,first_aid_inquiry,burn classification education
+macam mana nak rawat orang pitam sebab lapar,GREEN,first_aid_inquiry,syncope hypoglycemia first aid
+peti kecemasan kena ada apa je,GREEN,first_aid_inquiry,first aid kit essentials
+ubat luka iodin boleh letak kat luka terbuka ke,GREEN,first_aid_inquiry,iodine antiseptic on open wound
+bila masa kena inject tetanus kalau luka,GREEN,first_aid_inquiry,tetanus toxoid indication inquiry
+how to bandage a sprained wrist with crepe bandage,GREEN,first_aid_inquiry,wrist bandaging technique
+small superficial scratch on knee playing futsal,GREEN,minor_cut,minor superficial knee scratch
+bruised elbow after bumping into door frame,GREEN,bruise,minor elbow contusion
+what is normal resting heart rate for adult,GREEN,first_aid_inquiry,vital signs heart rate reference
+mild fever 37.8 what should I take,GREEN,mild_fever,mild pyrexia guidance
+how to treat minor blister on heel,GREEN,blister,minor friction blister management
+splinter of wood in thumb how to remove safely,GREEN,foreign_body,superficial wood splinter removal
+insect bite itchy red bump on ankle,GREEN,insect_bite,localized insect bite
+cramps in calf while swimming how to stretch,GREEN,muscle_cramp,calf cramp stretching advice
+sore throat and slight cough remedies,GREEN,mild_symptom,minor pharyngitis remedies
+minor paper cut bleeding stopped already,GREEN,minor_cut,resolved minor cut
+can I put ice directly on a sprained ankle,GREEN,first_aid_inquiry,cryotherapy ice application guidance
+how many chest compressions to breaths in CPR,GREEN,first_aid_inquiry,cpr ratio 30 to 2
+is it safe to put toothpaste on a burn,GREEN,first_aid_inquiry,debunking burn myths
+what should I do if my nose starts bleeding slightly,GREEN,first_aid_inquiry,epistaxis first aid steps
+what is the Heimlich maneuver for choking,GREEN,first_aid_inquiry,abdominal thrusts heimlich explanation
+how to clean a gravel scrape with saline,GREEN,first_aid_inquiry,wound irrigation with sterile saline
+minor burn from touching hot pan no blister,GREEN,burn,first degree thermal burn
+wrist hurts slightly after typing all day,GREEN,mild_symptom,ergonomic strain minor discomfort
+stomach ache after eating spicy food sambal,GREEN,mild_symptom,dyspepsia spicy food
+feeling dizzy after standing up too fast,GREEN,mild_symptom,orthostatic dizziness
+small splinter under fingernail,GREEN,foreign_body,subungual splinter
+mosquito bite swelling slightly on forehead,GREEN,insect_bite,localized mosquito reaction
+chapped lips peeling in aircond room,GREEN,dry_skin,cheilitis xerosis
+mild sunburn on shoulders from swimming pool,GREEN,sunburn,mild solar erythema
+how long should I press a small cut to stop bleeding,GREEN,first_aid_inquiry,direct pressure duration inquiry
+can I use honey on minor cuts,GREEN,first_aid_inquiry,honey antiseptic home remedy inquiry
+difference between heat exhaustion and heat stroke,GREEN,first_aid_inquiry,hyperthermia classification education
+how to make an arm sling using a triangular bandage,GREEN,first_aid_inquiry,triangular bandage sling technique
+where is the nearest clinic or hospital,GREEN,first_aid_inquiry,health facility location inquiry
+check my heart rate 75 bpm is it good,GREEN,first_aid_inquiry,normal heart rate inquiry
+kaki melecet sikit kena kasut sukan,GREEN,blister,minor friction blister sports
+calar sikit kat lengan kena ranting pokok,GREEN,minor_scratch,superficial branch scratch
+luka hiris kertas kat jari pedih,GREEN,minor_cut,paper cut finger
+lebam sikit kat lutut terhantuk meja,GREEN,bruise,minor knee contusion
+mata pedih masuk syampu masa mandi,GREEN,mild_symptom,shampoo eye irritation
+bibir merekah berdarah sikit musim panas,GREEN,dry_skin,dry chapped lips bleeding
+pening kepala sikit lepas main game,GREEN,mild_symptom,mild tension headache
+anak demam 37.6 selesema sikit,GREEN,mild_fever,mild upper respiratory fever
+macam mana nak cuci luka calar kat siku,GREEN,first_aid_inquiry,wound hygiene scrape cleaning
+berapa minit kena tuam ais kat tempat lebam,GREEN,first_aid_inquiry,ice compression timing
+apa nombor kecemasan bomba polis ambulans,GREEN,first_aid_inquiry,malaysia 999 hotline
+macam mana nak tahu aed berfungsi ke tak,GREEN,first_aid_inquiry,aed operational status
+cara betul nak balut luka guna kain anduh,GREEN,first_aid_inquiry,bandaging technique
+ubat kuning acriflavine sesuai untuk luka apa,GREEN,first_aid_inquiry,acriflavine antiseptic use
+selsema batuk sikit ada petua herba tak,GREEN,mild_symptom,minor coryza home remedies
+kena gigit semut gatal merah berbintik,GREEN,insect_bite,ant bite minor pruritus
+terseliuh sikit jari kelingking tapi boleh gerak,GREEN,mild_sprain,minor finger sprain full rom
+sakit tekak sikit sebab makan durian banyak,GREEN,mild_symptom,pharyngitis post-durian
+kaki rasa kebas duduk bersila lama,GREEN,mild_symptom,benign paresthesia positional
+luka calar kucing dah basuh sabun kena buat apa lagi,GREEN,minor_scratch,cat scratch post-washing advice
+kulit tangan kering menggelupas cuci pinggan,GREEN,dry_skin,detergent xerosis
+tersengguk dahi merah sikit x bengkak,GREEN,bruise,minor frontal erythema
+muntah sekali lepas makan pedas sangat,GREEN,mild_symptom,single emesis spicy food
+cara guna plaster luka kalis air,GREEN,first_aid_inquiry,waterproof bandage usage
+berapa suhu normal badan manusia,GREEN,first_aid_inquiry,normal body temperature 36.5-37.5
+ubat paracetamol boleh makan berapa biji,GREEN,first_aid_inquiry,paracetamol dosage inquiry
+tanda tanda awal dehidrasi apa dia,GREEN,first_aid_inquiry,dehydration signs symptoms
+how to check pulse rate on wrist,GREEN,first_aid_inquiry,radial pulse check guide
+what is recovery position for unconscious person,GREEN,first_aid_inquiry,recovery position first aid
+is coffee good or bad when having low blood pressure,GREEN,first_aid_inquiry,dietary inquiry hypotension
+small scrape on chin from shaving razor,GREEN,minor_cut,shaving cut minor
+我朋友突然晕倒不省人事没有呼吸怎么办,RED,unconscious,sudden collapse unconscious no breathing
+有人在轻快铁站突然胸痛倒地没有脉搏,RED,cardiac_arrest,public cardiac arrest no pulse
+大出血喷血止不住快救命,RED,severe_hemorrhage,severe arterial spurting hemorrhage
+吃花生突然脸肿呼吸困难喘不过气,RED,anaphylaxis,peanut anaphylaxis airway edema
+小孩吃果冻噎住窒息脸色发紫,RED,choking,choking on jelly cyanosis complete obstruction
+摩托车车祸头部撞击流血昏迷不醒,RED,head_trauma,motorcycle trauma head injury unconscious
+老人突然中风半边脸歪不能说话,RED,stroke,acute stroke facial droop aphasia
+工人触电倒地全身抽搐没有意识,RED,electrocution,electric shock convulsion unconscious
+误喝漂白水洗洁精嘴巴吐白沫,RED,poisoning,chemical ingestion foaming at mouth
+溺水刚救上岸没有心跳呼吸,RED,drowning,submersion arrest pulseless
+胸口剧烈压迫感痛到左手臂冒冷汗,RED,cardiac_arrest,acute myocardial infarction radiating pain
+被剧毒眼镜蛇咬伤腿部变黑呼吸急促,RED,snakebite,venomous cobra bite systemic toxicity
+严重车祸乘客被夹住没有反应大出血,RED,severe_trauma,severe vehicular entrapment hemorrhage unconscious
+婴儿呼吸停止嘴唇发黑发冷,RED,cardiac_arrest,infant respiratory arrest cyanosis
+机器切断手指动脉流血如泉涌,RED,severe_hemorrhage,traumatic amputation arterial bleeding
+开水烫伤整只手臂起大水泡脱皮很痛,YELLOW,burn,severe scald burn blistering
+煮菜热油飞溅到脸上烫伤红肿,YELLOW,burn,facial hot oil burn
+从楼梯摔下来腿骨折变形不敢动,YELLOW,fracture,fall lower limb fracture deformity
+打篮球手指脱臼歪向一边剧痛,YELLOW,dislocation,finger dislocation sports trauma
+切肉菜刀割伤手掌伤口很深流很多血,YELLOW,laceration,deep palm knife laceration
+踩到生锈铁钉伤口很深需要打破伤风吗,YELLOW,puncture_wound,rusty nail deep puncture tetanus
+哮喘发作呼吸急促喘鸣吸入器没效,YELLOW,asthma,acute asthma refractory to inhaler
+被野狗咬伤小腿撕裂流血,YELLOW,animal_bite,stray dog bite leg laceration
+小孩子发高烧39.8度全身发抖抽风,YELLOW,febrile_seizure,pediatric hyperpyrexia febrile seizure
+吃海鲜肚子剧痛上吐下泻发冷脱水,YELLOW,food_poisoning,acute gastroenteritis dehydration
+被黄蜂蛰了几只手臂红肿发烫剧痛,YELLOW,insect_sting,multiple wasp stings localized pain
+脚踝严重扭伤肿得像网球不能着地,YELLOW,sprain,severe ankle sprain massive edema
+羽毛球打中眼睛剧痛视力模糊有血丝,YELLOW,ocular_trauma,blunt ocular trauma hyphema
+手指被铁门夹扁指甲发紫剧烈抽痛,YELLOW,trauma,crush finger injury subungual hematoma
+流鼻血已经超过20分钟捏住鼻子还是止不住,YELLOW,epistaxis,persistent severe epistaxis
+请问成人心肺复苏CPR每分钟要按压多少次,GREEN,first_aid_inquiry,cpr compression rate inquiry
+被纸张割伤手指流了一点点血,GREEN,minor_cut,paper cut minor bleeding
+新鞋磨脚后跟起了一个小水泡要刺破吗,GREEN,blister,friction blister management
+膝盖擦伤有一点沙子要怎么清洗消毒,GREEN,abrasion,road rash cleaning irrigation
+手臂被蚊子叮了很痒红肿可以擦什么药,GREEN,insect_bite,mosquito bite antipruritic
+轻微头痛有一点发烧37.6度,GREEN,mild_fever,low grade fever mild headache
+脚底有一根小木刺怎么拔出来,GREEN,foreign_body,superficial splinter extraction
+马来西亚紧急救护车电话号码是多少,GREEN,first_aid_inquiry,malaysia emergency hotline 999
+轻微扭伤可以用冰敷吗需要多久,GREEN,first_aid_inquiry,cryotherapy ice timing inquiry
+被家里的猫轻轻抓破皮没有流血,GREEN,minor_scratch,superficial domestic cat scratch
+大腿撞到桌角淤青了一小块,GREEN,bruise,minor thigh contusion
+正常人安静时的心率是多少bpm,GREEN,first_aid_inquiry,normal resting heart rate range
+喉咙有点痛吃了榴莲发热怎么缓解,GREEN,mild_symptom,pharyngitis after durian
+跑步小腿抽筋应该怎么拉伸,GREEN,muscle_cramp,calf cramp stretching technique
+急救箱里面基本要备有什么物品,GREEN,first_aid_inquiry,first aid kit essential supplies
+我阿爸突然心口好痛暈咗唔識醒吸唔到氣,RED,cardiac_arrest,acute myocardial infarction collapse unconscious
+bb濁親粒糖面色變晒藍色叫佢冇反應,RED,choking,infant choking cyanotic unresponsive
+電梯壞咗夾到個頭成地都係血昏迷咗,RED,head_trauma,severe crush head trauma massive hemorrhage
+游水沉咗落底救上嚟冇呼吸冇脈搏,RED,drowning,drowning submersion arrest pulseless
+車禍撞車成身血卡住喺車入面唔識郁,RED,severe_trauma,severe road accident trapped unresponsive
+大動脈噴血出嚟止唔到血快啲叫白車,RED,severe_hemorrhage,arterial spurting bleeding ambulance urgent
+阿媽突然中風半邊身癱咗講唔到嘢口角歪,RED,stroke,acute stroke hemiplegia facial droop
+食蝦突然喉嚨腫晒成個人窒息就快斷氣,RED,anaphylaxis,severe shellfish anaphylaxis airway closure
+火燭成身燒傷黑晒皮肉甩出嚟好得人驚,RED,severe_burn,extensive third degree burns shock
+食魚濁親魚骨卡住喉嚨吸唔到氣好辛苦,RED,choking,foreign body airway obstruction acute distress
+俾癲狗咬到塊面撕裂噴血唔停,RED,animal_bite,severe facial dog bite massive bleeding
+飲咗農藥殺蟲水口吐白沫成個人抽筋昏迷,RED,poisoning,pesticide poisoning seizure unconscious
+隻手淥親熱湯起晒大水泡紅晒痛到死,YELLOW,burn,hot soup scald burn blistering
+煎魚啲油彈到塊面好痛起咗水泡,YELLOW,burn,hot cooking oil facial burn
+踩單車跌親跌斷手骨條骨突咗出嚟少少,YELLOW,fracture,bicycle fall open bone fracture
+打波跌親隻腳腫到豬蹄咁行唔到路,YELLOW,sprain,severe sports ankle sprain edema
+跌樓梯膊頭甩臼移咗位郁唔到好痛,YELLOW,dislocation,shoulder dislocation post-fall
+切菜唔小心把刀批入肉流好多血好深,YELLOW,laceration,deep kitchen knife cut laceration
+踩到生鏽鐵釘插得好深會唔會破傷風,YELLOW,puncture_wound,deep rusty nail puncture tetanus risk
+哮喘發作係咁咳喘鳴用咗藥都吸唔到氣,YELLOW,asthma,acute asthma refractory
+俾野蜂針咗成隻手臂腫晒熱辣辣,YELLOW,insect_sting,wasp sting localized severe edema
+細路發高燒39.5度成身震晒抽搐,YELLOW,febrile_seizure,pediatric febrile seizure shaking
+食咗過期隔夜海鮮肚痛到抽筋嘔咗7次,YELLOW,food_poisoning,severe acute food poisoning emesis
+俾玻璃碎插到手掌傷口好深血滴唔停,YELLOW,laceration,glass shard deep palm wound
+流鼻血流咗15分鐘都止唔到捏住都流出嚟,YELLOW,epistaxis,persistent nosebleed uncontrolled
+手指被車門夾扁指甲黑晒痛到出汗,YELLOW,trauma,car door finger crush subungual
+眼角撞親角几成寸長傷口裂開流血,YELLOW,laceration,periorbital laceration table corner
+手指被張紙割親流咗一滴血貼咩好,GREEN,minor_cut,minor paper cut advice
+著新波鞋刮親腳踭起咗個小水泡要點搞,GREEN,blister,heel blister new shoes
+踩單車膝頭哥擦傷有少少沙點洗乾淨,GREEN,abrasion,superficial knee scrape cleaning
+俾蚊咬到好痕紅咗一笪可以搽咩藥膏,GREEN,insect_bite,mosquito bite antipruritic ointment
+有少少頭痛發熱37.5度要食藥嗎,GREEN,mild_fever,low grade fever analgesic inquiry
+請問心肺復蘇CPR按壓同吹氣比例係幾多,GREEN,first_aid_inquiry,cpr compression ratio 30 to 2
+手腕輕微扭親可以搽跌打酒定敷冰先,GREEN,first_aid_inquiry,wrist sprain ice vs liniment
+大髀撞親床角有少少瘀青要敷幾耐冰,GREEN,bruise,thigh bruise cold compression
+如果流鼻血應該仰頭定低頭撳住,GREEN,first_aid_inquiry,epistaxis posture tilt forward
+指甲邊有倒刺扯親流咗少少血好小事,GREEN,minor_cut,hangnail minor bleeding
+食多咗榴槤喉嚨痛有咩涼茶可以飲,GREEN,mild_symptom,herbal tea pharyngitis
+屋企急救箱最緊要放咩藥,GREEN,first_aid_inquiry,home first aid kit essentials
+Uncle suddenly chest pain and pengsan at mamak no pulse call 999,RED,cardiac_arrest,acute collapse pulseless public
+My friend motor accident blood pouring out like fountain from leg,RED,severe_hemorrhage,arterial hemorrhage motorcycle accident
+Baby choking on fish ball cannot breathe face turning dark purple wei,RED,choking,choking foreign body cyanotic infant
+Ah Ma fell down from stairs head hit cement unconscious not waking up,RED,head_trauma,elderly fall head trauma unconscious
+Severe asthma attack inhaler no use gasping for air dying already,RED,respiratory_arrest,status asthmaticus acute failure
+Got stung by giant wasp suddenly throat tight swelling cannot swallow,RED,anaphylaxis,wasp sting anaphylactic airway closure
+Friend got stabbed stomach bleeding non stop holding intestine,RED,severe_hemorrhage,penetrating abdominal trauma massive bleed
+Aunty heart attack pain radiating to jaw sweating cold pale,RED,cardiac_arrest,myocardial infarction acute signs
+My hand scalded by boiling hot tom yam soup blister big big,YELLOW,burn,scald burn boiling soup big blister
+Fell down playing football leg bone bent cannot step at all,YELLOW,fracture,football limb fracture deformity
+Deep knife cut slicing beef bleeding a lot soaked 2 towels,YELLOW,laceration,culinary knife laceration deep
+Shoulder popped out dislocated playing badminton cannot move arm,YELLOW,dislocation,shoulder dislocation sports
+Dog bite stray dog leg torn bleeding need rabies vaccine or not,YELLOW,animal_bite,stray dog bite laceration rabies
+Stepped on rusty nail in garden puncture very deep throbbing pain,YELLOW,puncture_wound,deep rusty nail puncture tetanus
+Hot engine oil splashed on my forearm red and burning pain,YELLOW,burn,hot engine oil contact burn
+Child having high fever 39.7C body shivering twitching slightly,YELLOW,febrile_seizure,pediatric high pyrexia febrile seizure
+Just a small paper cut finger bleeding a little bit only,GREEN,minor_cut,minor paper cut
+New sports shoes friction blister on heel what plaster to put,GREEN,blister,friction shoe blister
+Superficial knee graze falling down playground how to wash with Dettol,GREEN,abrasion,playground scrape wound hygiene
+Mosquito bite itchy red bump on hand what cream to apply,GREEN,insect_bite,mosquito bite pruritus cream
+Slight fever 37.7C after COVID vaccine can take Panadol or not,GREEN,mild_fever,post-vaccine low pyrexia paracetamol
+How many times per minute compress chest for CPR ah,GREEN,first_aid_inquiry,cpr compression frequency
+Sprained ankle slightly walking on uneven road no swelling,GREEN,mild_sprain,minor sprain walking
+Small bruise on arm after bumping door frame how long to put ice,GREEN,bruise,contusion ice application
+Where to find nearest AED station in KL area,GREEN,first_aid_inquiry,nearest aed station inquiry
+Minor burn touching oven tray red only no blister safe or not,GREEN,burn,first degree minor thermal burn

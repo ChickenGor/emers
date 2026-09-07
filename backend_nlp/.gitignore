@@ -1,0 +1,5 @@
+# Environment variables and local configs
+.env
+__pycache__/
+venv/
+fyp-env/

@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "135422198339",
+    "project_id": "emers-fyp-jimmy",
+    "storage_bucket": "emers-fyp-jimmy.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:135422198339:android:30840f5df17b193c538af6",
+        "android_client_info": {
+          "package_name": "com.emers2.jimmywongfyp.emers2"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "135422198339-fcn3lib1gkh0fo1dl85fa41fh1btbpe1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.emers2.jimmywongfyp.emers2",
+            "certificate_hash": "a20b1b702e77a74756405ff02f9259577dd07ed5"
+          }
+        },
+        {
+          "client_id": "135422198339-oicmp876njbhntd83a8ntv0s4o7r7mkn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9BGE1XxUr-_3uVObgkUFRfn_1YVMdpQQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "135422198339-oicmp876njbhntd83a8ntv0s4o7r7mkn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "135422198339-roo7070nnbborg25jlrr6cpc7jk2emnk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.emers2.jimmywongfyp.emers2"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

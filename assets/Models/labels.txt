@@ -1,0 +1,8 @@
+Abrasions
+Bruises
+Burns
+Cut
+Ingrown_nails
+Laceration
+Snake_Bite
+Stab_wound
