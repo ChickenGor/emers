@@ -1,4 +1,4 @@
-# EMERA: Emergency Medical & Evacuation Response Assistant
+# EMERA: Emergency Medical Response Suite
 
 > **Empowering bystanders and saving lives during the critical "Golden Hour" through edge AI and crowdsourced emergency tools.**
 
