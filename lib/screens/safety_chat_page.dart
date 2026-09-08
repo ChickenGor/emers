@@ -22,6 +22,8 @@ import '../widgets/common_widgets.dart';
 import 'injury_scan_page.dart';
 import '../utils/app_design.dart';
 import '../utils/api_keys.dart';
+import '../services/ai_config_service.dart';
+import '../services/admin_mode_service.dart';
 
 enum ChatView { chat, history, settings }
 
@@ -84,9 +86,9 @@ class _SafetyChatPageState extends State<SafetyChatPage> with SingleTickerProvid
   List<dynamic> _availableVoices = [];
 
   String _selectedLanguage = "Auto";
-  bool _usePersonalAI = false;
   bool _useRAG = false;
-  bool _isGoogleUser = false;
+  bool _isAdmin = false;
+  String _customApiKey = "";
   Map<String, dynamic>? _latestVitals;
 
   @override
@@ -96,10 +98,19 @@ class _SafetyChatPageState extends State<SafetyChatPage> with SingleTickerProvid
       vsync: this,
       duration: const Duration(seconds: 10),
     )..repeat();
+    AdminModeService().adminModeNotifier.addListener(_onAdminStatusChanged);
     _loadHistory();
     _loadSettings();
     _initTTS();
     _loadLatestVitals();
+  }
+
+  void _onAdminStatusChanged() {
+    if (mounted) {
+      setState(() {
+        _isAdmin = AdminModeService().isAdminModeActive;
+      });
+    }
   }
 
   Future<void> _loadLatestVitals() async {
@@ -185,32 +196,19 @@ class _SafetyChatPageState extends State<SafetyChatPage> with SingleTickerProvid
     final prefs = await SharedPreferences.getInstance();
     final user = FirebaseAuth.instance.currentUser;
     final storedName = prefs.getString('user_name') ?? user?.displayName ?? "User";
+    final byokKey = await AiConfigService().getCustomApiKey() ?? '';
+    final adminActive = AdminModeService().isAdminModeActive;
+
     setState(() {
       _userName = storedName.split(' ').first;
       _userPhotoUrl = prefs.getString('user_photo') ?? user?.photoURL;
       _visualizerStyle = prefs.getString('preferred_visualizer_style') ?? "Dotted Sphere";
       _selectedPersona = prefs.getString('preferred_voice_persona') ?? "Aria (Warm)";
-      _usePersonalAI = prefs.getBool('use_personal_ai_quota') ?? false;
       _useRAG = prefs.getBool('use_rag_mode') ?? false;
-      // Use FirebaseAuth to check for Google provider, more reliable than GoogleSignIn.instance
-      _isGoogleUser = user?.providerData.any((p) => p.providerId == 'google.com') ?? false;
+      _customApiKey = byokKey;
+      _isAdmin = adminActive;
     });
     _ensureChatServiceSync();
-  }
-
-  Future<void> _togglePersonalAI(bool value) async {
-    if (value && !_isGoogleUser) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Please sign in with Google to use personal quota.")),
-      );
-      return;
-    }
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('use_personal_ai_quota', value);
-    setState(() {
-      _usePersonalAI = value;
-    });
-    _chatService?.setPersonalMode(value);
   }
 
   Future<void> _toggleRAG(bool value) async {
@@ -238,6 +236,7 @@ class _SafetyChatPageState extends State<SafetyChatPage> with SingleTickerProvid
 
   @override
   void dispose() {
+    AdminModeService().adminModeNotifier.removeListener(_onAdminStatusChanged);
     _sphereAnimationController.dispose();
     _recordTimer?.cancel();
     _amplitudeSubscription?.cancel();
@@ -251,7 +250,6 @@ class _SafetyChatPageState extends State<SafetyChatPage> with SingleTickerProvid
 
   void _ensureChatServiceSync() {
     _chatService ??= ChatService();
-    _chatService!.setPersonalMode(_usePersonalAI);
     _chatService!.setRAGMode(_useRAG);
   }
 
@@ -2202,6 +2200,198 @@ class _SafetyChatPageState extends State<SafetyChatPage> with SingleTickerProvid
     );
   }
 
+  void _showByokDialog(bool isDark) {
+    final controller = TextEditingController(text: _customApiKey);
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Row(
+          children: const [
+            Icon(Icons.key_rounded, color: Colors.amber),
+            SizedBox(width: 10),
+            Text("Personal Gemini API Key", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "Optional: Enter your personal Google AI Studio API key to bypass daily server rate limits at \$0 cost.",
+              style: TextStyle(fontSize: 12, color: Colors.grey),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: controller,
+              decoration: InputDecoration(
+                hintText: "Paste AIzaSy... key here",
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                suffixIcon: IconButton(
+                  icon: const Icon(Icons.clear_rounded, size: 18),
+                  onPressed: () => controller.clear(),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            InkWell(
+              onTap: () => launchUrl(Uri.parse("https://aistudio.google.com/app/apikey")),
+              child: const Text(
+                "💡 Get a free API Key from Google AI Studio",
+                style: TextStyle(fontSize: 11, color: Colors.blue, decoration: TextDecoration.underline),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text("Cancel"),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.medicalBlue, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+            onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final nav = Navigator.of(ctx);
+              final newKey = controller.text.trim();
+              await AiConfigService().setCustomApiKey(newKey);
+              if (!mounted) return;
+              setState(() {
+                _customApiKey = newKey;
+              });
+              nav.pop();
+              messenger.showSnackBar(
+                SnackBar(content: Text(newKey.isNotEmpty ? "Personal API Key saved!" : "Personal API Key cleared.")),
+              );
+            },
+            child: const Text("Save Key", style: TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAdminControlCenter(bool isDark) {
+    return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+      stream: AiConfigService().streamSettings(),
+      builder: (context, snapshot) {
+        int currentLimit = 10;
+        int totalRequests = 0;
+        String serverApiKey = "";
+        String activeModelName = "gemini-3.1-flash-lite";
+
+        if (snapshot.hasData && snapshot.data?.data() != null) {
+          final data = snapshot.data!.data()!;
+          currentLimit = data['global_daily_limit'] ?? 10;
+          totalRequests = data['total_requests_today'] ?? 0;
+          serverApiKey = data['server_api_key'] ?? "";
+          activeModelName = data['active_model_name'] ?? "gemini-3.1-flash-lite";
+        }
+
+        final apiKeyController = TextEditingController(text: serverApiKey);
+        final modelController = TextEditingController(text: activeModelName);
+
+        return _buildSettingsSection("ADMIN LOAD & REMOTE CONFIG CENTER", [
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: const [
+                        Icon(Icons.insights_rounded, color: Colors.purple, size: 20),
+                        SizedBox(width: 8),
+                        Text("Live Server AI Load Today", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                      ],
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(color: Colors.purple.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(12)),
+                      child: Text("$totalRequests requests", style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.purple, fontSize: 12)),
+                    ),
+                  ],
+                ),
+                const Divider(height: 24),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text("Global User Daily Limit:", style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+                    Text("$currentLimit calls/day", style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue, fontSize: 13)),
+                  ],
+                ),
+                Slider(
+                  value: currentLimit.toDouble().clamp(1.0, 50.0),
+                  min: 1.0,
+                  max: 50.0,
+                  divisions: 49,
+                  label: "$currentLimit",
+                  activeColor: Colors.purple,
+                  onChanged: (val) {
+                    AiConfigService().setGlobalDailyLimit(val.round());
+                  },
+                ),
+                const Text("Throttles normal users when they reach this limit. Admins & BYOK keys bypass this limit.", style: TextStyle(fontSize: 10, color: Colors.grey)),
+                const Divider(height: 24),
+                const Text("REMOTE SERVER API KEY & MODEL CONFIG", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: Colors.purple)),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: apiKeyController,
+                  decoration: InputDecoration(
+                    labelText: "Server Fallback API Key (Optional)",
+                    hintText: "AIzaSy...",
+                    isDense: true,
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: modelController,
+                  decoration: InputDecoration(
+                    labelText: "Active Model Identifier",
+                    hintText: "gemini-3.1-flash-lite",
+                    isDense: true,
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextButton.icon(
+                      icon: const Icon(Icons.refresh_rounded, size: 14),
+                      label: const Text("Reset Requests", style: TextStyle(fontSize: 11)),
+                      onPressed: () {
+                        AiConfigService().resetTotalRequestsToday();
+                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Total AI request counter reset!")));
+                      },
+                    ),
+                    ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(backgroundColor: Colors.purple, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+                      icon: const Icon(Icons.cloud_upload_rounded, size: 16, color: Colors.white),
+                      label: const Text("Save Remote Config", style: TextStyle(color: Colors.white, fontSize: 12)),
+                      onPressed: () async {
+                        final messenger = ScaffoldMessenger.of(context);
+                        await AiConfigService().setServerRemoteConfig(
+                          apiKey: apiKeyController.text,
+                          modelName: modelController.text,
+                        );
+                        messenger.showSnackBar(const SnackBar(content: Text("Remote Server API Key & Model saved!")));
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ]);
+      },
+    );
+  }
+
   Widget _buildSettingsView(bool isDark) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -2209,27 +2399,7 @@ class _SafetyChatPageState extends State<SafetyChatPage> with SingleTickerProvid
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSettingsSection("AI QUOTA & ACCESS", [
-            SwitchListTile(
-              secondary: Container(
-                padding: const EdgeInsets.all(8), 
-                decoration: const BoxDecoration(
-                  color: Color(0x1A2196F3), // Colors.blue with 0.1 opacity
-                  shape: BoxShape.circle
-                ), 
-                child: const Icon(Icons.account_circle_outlined, size: 18, color: Colors.blue)
-              ),
-              title: const Text("Use Personal Google Account", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-              subtitle: Text(
-                _isGoogleUser 
-                  ? "Uses your account's free tier instead of shared quota." 
-                  : "Sign in with Google to enable personal quota.",
-                style: const TextStyle(fontSize: 11),
-              ),
-              value: _usePersonalAI,
-              onChanged: _isGoogleUser ? _togglePersonalAI : null,
-              activeThumbColor: AppColors.neonLime,
-            ),
+          _buildSettingsSection("AI ENGINE & KNOWLEDGE", [
             SwitchListTile(
               secondary: Container(
                 padding: const EdgeInsets.all(8), 
@@ -2241,14 +2411,21 @@ class _SafetyChatPageState extends State<SafetyChatPage> with SingleTickerProvid
               ),
               title: const Text("Knowledge Base (RAG)", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
               subtitle: const Text(
-                "Uses internal first-aid database for responses.",
+                "Uses internal first-aid database with Gemini 3.1 Flash-Lite fallback.",
                 style: TextStyle(fontSize: 11),
               ),
               value: _useRAG,
               onChanged: _toggleRAG,
               activeThumbColor: Colors.purple,
             ),
+            _buildSettingsTile(
+              icon: Icons.key_rounded,
+              title: "Personal Gemini API Key (BYOK)",
+              subtitle: _customApiKey.isNotEmpty ? "Configured (Custom Key Active)" : "Optional: Bypass daily server limits at \$0 cost",
+              onTap: () => _showByokDialog(isDark),
+            ),
           ]),
+          if (_isAdmin) _buildAdminControlCenter(isDark),
           _buildSettingsSection("AI & VOICE", [
             _buildSettingsTile(icon: Icons.record_voice_over_rounded, title: "Voice Persona", subtitle: _selectedPersona, onTap: () => _showPersonaSelector(isDark)),
             _buildSettingsTile(icon: Icons.translate_rounded, title: "Response Language", subtitle: _selectedLanguage, onTap: _showLanguageSelection),

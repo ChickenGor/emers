@@ -3231,12 +3231,8 @@ class _GoogleMapsImportModalState extends State<_GoogleMapsImportModal> {
     final lng = (item['geometry']?['location']?['lng'] as num?)?.toDouble() ?? 0.0;
 
     String? photoUrl;
-    if (item['photos'] != null && (item['photos'] as List).isNotEmpty) {
-      final photoRef = item['photos'][0]['photo_reference'];
-      if (photoRef != null) {
-        photoUrl = 'https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=$photoRef&key=${ApiKeys.googleMapsKey}';
-      }
-    }
+    // Places Photo fetching disabled to prevent Google Cloud "Places Photo" SKU charges.
+    // Standard AED icon illustration will be rendered instead.
 
     final dist = (lat != 0.0 && lng != 0.0)
         ? geo.Geolocator.distanceBetween(pos.latitude, pos.longitude, lat, lng)

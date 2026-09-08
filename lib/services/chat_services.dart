@@ -1,16 +1,18 @@
 import 'dart:convert';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:http/http.dart' as http;
-import 'package:google_sign_in/google_sign_in.dart';
 import '../utils/api_keys.dart';
+import 'ai_config_service.dart';
+import 'offline_first_aid_service.dart';
+import 'admin_mode_service.dart';
 
 class ChatService {
   late GenerativeModel model;
   late GenerativeModel utilsModel;
   late ChatSession chatSession;
   
-  bool _usePersonalAccount = false;
   bool _useRAG = false;
   Map<String, dynamic>? _latestTriage;
 
@@ -24,7 +26,7 @@ class ChatService {
     // Shared Project Mode (Default)
     // Using Vertex AI backend with global location for modern model access
     model = FirebaseAI.vertexAI(location: 'global').generativeModel(
-      model: 'gemini-3.5-flash-lite',
+      model: 'gemini-3.1-flash-lite',
       generationConfig: GenerationConfig(
         temperature: 0.0,
         topP: 0.95,
@@ -65,7 +67,7 @@ class ChatService {
     );
 
     utilsModel = FirebaseAI.vertexAI(location: 'global').generativeModel(
-      model: 'gemini-3.5-flash-lite',
+      model: 'gemini-3.1-flash-lite',
       generationConfig: GenerationConfig(
         temperature: 0.2,
         topP: 0.95,
@@ -78,85 +80,11 @@ class ChatService {
     chatSession = model.startChat();
   }
 
-  /// Toggle between Shared Firebase Quota and Personal Google Account Quota
-  void setPersonalMode(bool usePersonal) {
-    _usePersonalAccount = usePersonal;
-  }
-
-  bool get isPersonalMode => _usePersonalAccount;
-
   void setRAGMode(bool value) {
     _useRAG = value;
   }
 
   bool get isRAGMode => _useRAG;
-
-  Future<String?> _getOAuthToken() async {
-    try {
-      // In google_sign_in v7+, use attemptLightweightAuthentication to get current user
-      final account = await GoogleSignIn.instance.attemptLightweightAuthentication();
-      if (account == null) return null;
-      
-      // Request scope specifically via authorizationClient
-      final authz = await account.authorizationClient.authorizationForScopes([
-        'https://www.googleapis.com/auth/generative-language'
-      ]);
-      return authz?.accessToken;
-    } catch (e) {
-      debugPrint("ChatService: Token Error: $e");
-      return null;
-    }
-  }
-
-  Future<String> _callGeminiREST(String prompt, {List<int>? audioBytes, String? mimeType}) async {
-    final token = await _getOAuthToken();
-    if (token == null) throw Exception("NOT_LOGGED_IN");
-
-    final url = Uri.parse("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent");
-    
-    final payload = {
-      "contents": [
-        {
-          "role": "user",
-          "parts": [
-            {"text": prompt},
-            if (audioBytes != null && mimeType != null)
-              {
-                "inline_data": {
-                  "mime_type": mimeType,
-                  "data": base64Encode(audioBytes)
-                }
-              },
-          ]
-        }
-      ],
-      "generationConfig": {
-        "temperature": 0.0,
-        "maxOutputTokens": 1000,
-        "responseMimeType": "application/json",
-      },
-      "systemInstruction": {
-        "parts": [{"text": "You are EMERS, a helpful and direct first responder assistant. Response MUST be valid JSON."}]
-      }
-    };
-
-    final response = await http.post(
-      url,
-      headers: {
-        "Authorization": "Bearer $token",
-        "Content-Type": "application/json",
-      },
-      body: jsonEncode(payload),
-    );
-
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      final text = data['candidates'][0]['content']['parts'][0]['text'];
-      return text;
-    } else {
-      throw Exception("REST_API_ERROR: ${response.statusCode} - ${response.body}");
-    }
-  }
 
   Future<String> _callRAGApi(String question) async {
     try {
@@ -242,13 +170,6 @@ class ChatService {
           "Common errors include 'Dulong' instead of 'Tolong', 'kaki' instead of 'kakee' etc. "
           "Keep the original language and meaning exactly the same. Only return the corrected text, no quotes or explanations. "
           "Text: $rawText";
-
-      if (_usePersonalAccount) {
-        // For internal util functions, we'll still try to use the personal model if in personal mode
-        // but for simplicity we keep it standard unless it's the main chat.
-        // Actually, let's keep util functions on Shared mode to avoid token complexity for background tasks
-      }
-
       final response = await utilsModel.generateContent(
         [Content.text(prompt)],
         generationConfig: GenerationConfig(responseMimeType: 'text/plain'),
@@ -275,6 +196,34 @@ class ChatService {
     }
   }
 
+  Future<String> _callByokREST(String apiKey, String prompt, {String? modelName}) async {
+    final activeModel = modelName ?? await AiConfigService().getActiveModelName();
+    final url = Uri.parse("https://generativelanguage.googleapis.com/v1beta/models/$activeModel:generateContent?key=$apiKey");
+    final payload = {
+      "contents": [
+        {
+          "role": "user",
+          "parts": [{"text": prompt}]
+        }
+      ],
+      "generationConfig": {
+        "temperature": 0.2,
+        "maxOutputTokens": 1000,
+      }
+    };
+    final response = await http.post(
+      url,
+      headers: {"Content-Type": "application/json"},
+      body: jsonEncode(payload),
+    );
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      return data['candidates'][0]['content']['parts'][0]['text'] ?? "No response generated.";
+    } else {
+      throw Exception("REST_API_ERROR: ${response.statusCode} - ${response.body}");
+    }
+  }
+
   Future<String> getAIResponse(String userMessage, {Map<String, dynamic>? latestVitals}) async {
     try {
       String finalMsg = userMessage;
@@ -282,18 +231,47 @@ class ChatService {
         finalMsg = "[User Live Vitals Vitals: $latestVitals] $userMessage";
       }
 
+      // Layer 1: Check Offline Connectivity
+      final connectivityResult = await Connectivity().checkConnectivity();
+      if (connectivityResult.contains(ConnectivityResult.none)) {
+        return OfflineFirstAidService().getOfflineResponse(userMessage);
+      }
+
+      // Layer 2: Check BYOK Custom Key or Admin-Configured Remote Server Key
+      final customKey = await AiConfigService().getCustomApiKey();
+      final serverKey = await AiConfigService().getServerApiKey();
+      final effectiveKey = (customKey != null && customKey.isNotEmpty) ? customKey : serverKey;
+
+      if (effectiveKey != null && effectiveKey.isNotEmpty) {
+        try {
+          final restRes = await _callByokREST(effectiveKey, finalMsg);
+          final parsed = _parseAIResponse(restRes);
+          return parsed['response'] ?? restRes;
+        } catch (e) {
+          debugPrint("REST Key Call Failed: $e. Falling back to default Vertex AI mode.");
+        }
+      }
+
+      // Layer 3 & 4: Admin Bypass & Normal User Daily Quota Check
+      final isAdmin = AdminModeService().isAdminModeActive;
+      if (!isAdmin) {
+        final userCalls = await AiConfigService().getUserDailyCallsCount();
+        final limit = await AiConfigService().getGlobalDailyLimit();
+        if (userCalls >= limit) {
+          final offlineFallback = OfflineFirstAidService().getOfflineResponse(userMessage);
+          return "⚠️ Daily Free AI Server Limit Reached ($userCalls/$limit calls used today).\n\nSwitching to Offline First-Aid Mode:\n\n$offlineFallback";
+        }
+      }
+
+      // Record call count
+      await AiConfigService().recordAiCall();
+
       if (_useRAG) {
         try {
           return await _callRAGApi(finalMsg);
         } catch (ragError) {
           debugPrint("ChatService RAG Error: $ragError. Falling back to standard Gemini model.");
         }
-      }
-
-      if (_usePersonalAccount) {
-        final res = await _callGeminiREST(finalMsg);
-        final parsed = _parseAIResponse(res);
-        return parsed['response'] ?? res;
       }
 
       final response = await chatSession.sendMessage(Content.text(finalMsg));
@@ -307,10 +285,6 @@ class ChatService {
       return "I'm sorry, I couldn't generate a response.";
     } catch (e) {
       debugPrint("ChatService API Error: $e");
-      
-      if (e.toString().contains("NOT_LOGGED_IN")) {
-        return "Please log in with your Google account to use your personal AI quota.";
-      }
 
       chatSession = model.startChat();
 
@@ -318,14 +292,43 @@ class ChatService {
         return "I'm sorry, but I can't assist with that request due to safety guidelines. Please seek immediate professional medical help if this is an emergency.";
       }
       if (e.toString().contains("quota") || e.toString().contains("429")) {
-        return "The AI limit has been reached. Please try again later, or switch to your personal Google account in Settings.";
+        final offlineFallback = OfflineFirstAidService().getOfflineResponse(userMessage);
+        return "The AI limit has been reached. Switching to Offline Mode:\n\n$offlineFallback";
       }
-      return "I'm having trouble connecting to EMERA AI. Please check your internet. (Error: ${e.toString()})";
+      return OfflineFirstAidService().getOfflineResponse(userMessage);
     }
   }
 
   Future<Map<String, String>> getAIResponseFromAudio(Uint8List audioBytes, String mimeType, {String languageHint = "Auto", Map<String, dynamic>? latestVitals}) async {
     try {
+      // Layer 1: Check Offline Connectivity
+      final connectivityResult = await Connectivity().checkConnectivity();
+      if (connectivityResult.contains(ConnectivityResult.none)) {
+        return {
+          "transcript": "Audio Message (Offline)",
+          "response": OfflineFirstAidService().getOfflineResponse("general"),
+          "locale": "en-US"
+        };
+      }
+
+      // Layer 3 & 4: Admin Bypass & Normal User Daily Quota Check
+      final isAdmin = AdminModeService().isAdminModeActive;
+      if (!isAdmin) {
+        final userCalls = await AiConfigService().getUserDailyCallsCount();
+        final limit = await AiConfigService().getGlobalDailyLimit();
+        if (userCalls >= limit) {
+          final offlineFallback = OfflineFirstAidService().getOfflineResponse("general");
+          return {
+            "transcript": "Quota Limit Reached",
+            "response": "⚠️ Daily Free AI Server Limit Reached ($userCalls/$limit calls used today).\n\nSwitching to Offline First-Aid Mode:\n\n$offlineFallback",
+            "locale": "en-US"
+          };
+        }
+      }
+
+      // Record call count
+      await AiConfigService().recordAiCall();
+
       String hintText = languageHint == "Auto"
           ? "INSTRUCTION: Listen to the attached audio and respond. Output JSON with 'transcript' (ABSOLUTE VERBATIM speech ONLY), 'response' (first aid advice in the SAME language as audio), and 'locale' (BCP-47 code)."
           : "INSTRUCTION: Listen to the attached audio. The user is speaking in $languageHint. Output JSON with 'transcript' (VERBATIM $languageHint), 'response' (MUST BE IN $languageHint), and 'locale'.";
@@ -383,11 +386,6 @@ class ChatService {
         }
       }
 
-      if (_usePersonalAccount) {
-        final res = await _callGeminiREST(hintText, audioBytes: audioBytes, mimeType: mimeType);
-        return _parseAIResponse(res);
-      }
-
       final content = [
         Content.multi([
           TextPart(hintText),
@@ -414,7 +412,7 @@ class ChatService {
       String errorMsg = "Sorry, I'm having trouble understanding the voice message. Please try again.";
 
       if (e.toString().contains("quota") || e.toString().contains("429")) {
-        errorMsg = "The AI limit has been reached. Please switch to your personal account in Settings to continue.";
+        errorMsg = "The AI limit has been reached. Please try again later.";
       }
 
       return {"transcript": "Error", "response": errorMsg, "locale": "en-US"};
@@ -497,10 +495,6 @@ class ChatService {
       - Keep each point under 15 words.
       - Do NOT use markdown. Just plain text points separated by newlines.
       """;
-
-      if (_usePersonalAccount) {
-        return await _callGeminiREST(prompt);
-      }
 
       final response = await utilsModel.generateContent(
         [Content.text(prompt)],

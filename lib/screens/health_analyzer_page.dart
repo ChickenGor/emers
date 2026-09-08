@@ -208,12 +208,7 @@ class _HealthAnalyzerPageState extends State<HealthAnalyzerPage> with SingleTick
     };
 
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final usePersonal = prefs.getBool('use_personal_ai_quota') ?? false;
-      
       final chatService = ChatService();
-      chatService.setPersonalMode(usePersonal);
-      
       final insightText = await chatService.getMedicalInsight(metrics);
       final points = insightText
           .split('\n')

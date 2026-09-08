@@ -51,8 +51,11 @@ class AdminModeService {
         _userDocSub = FirestoreService().getUserDataStream(user.uid).listen((snapshot) {
           if (snapshot.exists) {
             final data = snapshot.data();
+            final roles = data?['roles'] is List ? List<String>.from(data!['roles']) : <String>[];
             final bool adminFlag = data?['isAdmin'] == true ||
                 data?['role']?.toString().toLowerCase() == 'admin' ||
+                roles.contains('developer') ||
+                roles.contains('system_admin') ||
                 user.email == 'adminmaster@emers.com';
             _isUserAdmin = adminFlag;
             _updateState();

@@ -293,8 +293,9 @@ class _NearbyHospitalsPageState extends State<NearbyHospitalsPage> {
     }
   }
 
-  String _getPhotoUrl(String photoRef) {
-    return 'https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=$photoRef&key=$apiKey';
+  String? _getPhotoUrl(String photoRef) {
+    // Disabled Places Photo API to prevent Google Cloud "Places Photo" SKU charges (RM0 cost).
+    return null;
   }
 
   Future<void> _openInMaps(String placeId, String name) async {
@@ -485,14 +486,14 @@ class _NearbyHospitalsPageState extends State<NearbyHospitalsPage> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (h['photo_ref'] != null)
+                  if (h['photo_ref'] != null && _getPhotoUrl(h['photo_ref']) != null)
                     Container(
                       width: 70,
                       height: 70,
                       margin: const EdgeInsets.only(right: 16),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
-                        child: Image.network(_getPhotoUrl(h['photo_ref']), fit: BoxFit.cover),
+                        child: Image.network(_getPhotoUrl(h['photo_ref'])!, fit: BoxFit.cover),
                       ),
                     ),
                   Expanded(
